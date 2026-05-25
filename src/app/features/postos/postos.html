@@ -1,0 +1,151 @@
+<div class="p-10 space-y-8 animate-fadeIn">
+  
+  <div>
+    <h1 class="text-3xl font-black text-[#0f172a] tracking-tight">Painel de Administração</h1>
+    <p class="text-gray-500 mt-1">Gerencie a infraestrutura operacional dos seus postos e setores administrativos.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    
+    <button (click)="mudarView('criar-posto')" 
+      [class.border-blue-600]="viewAtiva() === 'criar-posto'"
+      class="bg-white p-8 rounded-2xl border border-gray-100 hover:border-gray-300 shadow-sm flex flex-col items-center text-center transition-all group">
+      <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-700 mb-5 group-hover:bg-[#0f172a] group-hover:text-white transition-all">
+        <i class="fa-solid fa-square-plus text-xl"></i>
+      </div>
+      <h3 class="text-lg font-bold text-[#0f172a]">Criar Postos</h3>
+      <p class="text-xs text-gray-400 mt-2 max-w-[200px]">Cadastre novas unidades operacionais e defina localizações geográficas.</p>
+    </button>
+
+    <button (click)="mudarView('criar-setor')" (click)="mudarView('criar-setor')"
+      [class.border-blue-600]="viewAtiva() === 'criar-setor'"
+      class="bg-white p-8 rounded-2xl border border-gray-100 hover:border-gray-300 shadow-sm flex flex-col items-center text-center transition-all group">
+      <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-700 mb-5 group-hover:bg-[#0f172a] group-hover:text-white transition-all">
+        <i class="fa-solid fa-building text-xl"></i>
+      </div>
+      <h3 class="text-lg font-bold text-[#0f172a]">Criar Setor Administrativo</h3>
+      <p class="text-xs text-gray-400 mt-2 max-w-[200px]">Organize a hierarquia corporativa criando novos departamentos e escritórios.</p>
+    </button>
+
+    <button (click)="mudarView('listar')"
+      [class.border-blue-600]="viewAtiva() === 'listar'"
+      class="bg-white p-8 rounded-2xl border border-gray-100 hover:border-gray-300 shadow-sm flex flex-col items-center text-center transition-all group">
+      <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-700 mb-5 group-hover:bg-[#0f172a] group-hover:text-white transition-all">
+        <i class="fa-solid fa-list-ul text-xl"></i>
+      </div>
+      <h3 class="text-lg font-bold text-[#0f172a]">Listar Postos</h3>
+      <p class="text-xs text-gray-400 mt-2 max-w-[200px]">Visualize, filtre e edite todos os postos e setores já cadastrados no sistema.</p>
+    </button>
+
+  </div>
+
+  <div class="bg-white border border-gray-100 rounded-2xl p-8 shadow-sm min-h-[300px]">
+    
+    @if (viewAtiva() === 'menu') {
+      <div class="flex flex-col items-center justify-center h-full text-center py-12 text-gray-400">
+        <i class="fa-solid fa-arrow-pointer text-3xl mb-3"></i>
+        <p>Selecione uma das opções acima para gerenciar o sistema.</p>
+      </div>
+    }
+
+    @if (viewAtiva() === 'criar-posto') {
+      <div class="max-w-xl space-y-6">
+        <h2 class="text-xl font-bold text-[#0f172a]">Novo Posto Operacional</h2>
+        <div class="grid grid-cols-1 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Nome do Posto</label>
+            <input [(ngModel)]="nomeInput" type="text" placeholder="Ex: Posto Orla Cabo Branco" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0f172a]">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Bairro</label>
+            <input [(ngModel)]="bairroInput" type="text" placeholder="Ex: Cabo Branco" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0f172a]">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Escala Operacional (Fixo)</label>
+            <input type="text" value="24/120" disabled class="w-full px-4 py-3 bg-slate-100 border border-slate-200 rounded-lg text-sm text-gray-500 font-bold cursor-not-allowed">
+          </div>
+        </div>
+        <button 
+          (click)="salvar('posto')" 
+          [disabled]="salvando()"
+          [class.opacity-60]="salvando()"
+          class="px-5 py-2.5 bg-[#0f172a] text-white text-sm font-bold rounded-lg hover:bg-slate-800 transition-all cursor-pointer disabled:cursor-not-allowed">
+          {{ salvando() ? 'Salvando...' : 'Salvar Posto' }}
+        </button>
+      </div>
+    }
+
+    @if (viewAtiva() === 'criar-setor') {
+      <div class="max-w-xl space-y-6">
+        <h2 class="text-xl font-bold text-[#0f172a]">Novo Setor Administrativo</h2>
+        <div class="grid grid-cols-1 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Nome do Setor</label>
+            <input [(ngModel)]="nomeInput" type="text" placeholder="Ex: Recursos Humanos" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0f172a]">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Bairro</label>
+            <input [(ngModel)]="bairroInput" type="text" placeholder="Ex: Centro" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0f172a]">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Carga Horária (Fixo)</label>
+            <input type="text" value="6h diárias" disabled class="w-full px-4 py-3 bg-slate-100 border border-slate-200 rounded-lg text-sm text-gray-500 font-bold cursor-not-allowed">
+          </div>
+        </div>
+        
+        <button 
+          (click)="salvar('setor')" 
+          [disabled]="salvando()"
+          [class.opacity-60]="salvando()"
+          class="px-6 py-3 bg-[#0f172a] text-white font-bold text-sm rounded-lg hover:bg-slate-800 transition-all cursor-pointer disabled:cursor-not-allowed">
+          {{ salvando() ? 'Salvando...' : 'Salvar Setor' }}
+        </button>
+
+      </div>
+    }
+
+    @if (viewAtiva() === 'listar') {
+      <div>
+        <h2 class="text-xl font-bold text-[#0f172a] mb-6">Locais Cadastrados</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-gray-100 text-xs uppercase text-gray-400 font-bold tracking-wider">
+                <th class="pb-3">Nome</th>
+                <th class="pb-3">Bairro</th>
+                <th class="pb-3">Tipo</th>
+                <th class="pb-3">Regime/Escala</th>
+                <th class="pb-3 text-center">Ações</th> </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-50 text-sm">
+              @for (local of locais(); track local.id) {
+                <tr class="hover:bg-slate-50 transition-colors">
+                  <td class="py-4 font-semibold text-slate-800">{{ local.nome }}</td>
+                  <td class="py-4 text-gray-500">{{ local.bairro }}</td>
+                  <td class="py-4">
+                    <span [class]="local.tipo === 'posto' ? 'bg-blue-50 text-blue-700 border border-blue-100' : 'bg-purple-50 text-purple-700 border border-purple-100'" class="text-[11px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md">
+                      {{ local.tipo === 'posto' ? 'Posto' : 'Setor' }}
+                    </span>
+                  </td>
+                  <td class="py-4 text-gray-500 font-mono text-xs">{{ local.escala }}</td>
+                  
+                  <td class="py-4 text-center">
+                    <button 
+                      (click)="excluirLocal(local.id)"
+                      class="text-red-500 hover:text-red-700 transition-colors cursor-pointer px-2 py-1 rounded hover:bg-red-50 text-base"
+                      title="Excluir Local">
+                      
+                      🗑️
+
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+  </div>
+</div>

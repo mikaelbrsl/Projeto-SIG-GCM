@@ -1,0 +1,64 @@
+<div class="flex h-screen bg-white font-sans text-[#334155]">
+  
+  <aside class="w-72 border-r border-gray-100 flex flex-col bg-white">
+    <div class="p-6 flex items-center gap-3 border-b border-gray-50">
+      <div class="w-8 h-8 bg-[#0f172a] rounded flex items-center justify-center">
+        <div class="w-4 h-0.5 bg-white mb-1"></div>
+        <div class="w-4 h-0.5 bg-white"></div>
+      </div>
+      <span class="text-xl font-bold text-[#0f172a] tracking-tight">Portal</span>
+    </div>
+
+    <div class="p-6">
+      <h3 class="text-sm font-bold text-[#0f172a]">{{ userName }}</h3>
+      <span class="text-[10px] uppercase tracking-widest text-slate-500 font-bold bg-slate-100 px-2 py-0.5 rounded">
+        {{ userRole }}
+      </span>
+    </div>
+
+    <nav class="flex-1 px-4 space-y-1">
+      
+      <a routerLink="/portal/postos" routerLinkActive="text-[#0f172a] font-bold bg-slate-50"
+        class="w-full flex items-center gap-4 px-4 py-3 text-sm font-medium text-slate-500 hover:text-[#0f172a] hover:bg-slate-50 rounded-lg transition-all group cursor-pointer">
+        <i class="fa-solid fa-location-dot text-lg text-slate-400 group-hover:text-[#0f172a]"></i>
+        Postos
+      </a>
+
+      <a routerLink="/portal/grupos" routerLinkActive="text-[#0f172a] font-bold bg-slate-50"
+        class="w-full flex items-center gap-4 px-4 py-3 text-sm font-medium text-slate-500 hover:text-[#0f172a] hover:bg-slate-50 rounded-lg transition-all group cursor-pointer">
+        <i class="fa-solid fa-users text-lg text-slate-400 group-hover:text-[#0f172a]"></i>
+        Grupos
+      </a>
+
+      <a routerLink="/portal/guardas" routerLinkActive="text-[#0f172a] font-bold bg-slate-50"
+        class="w-full flex items-center gap-4 px-4 py-3 text-sm font-medium text-slate-500 hover:text-[#0f172a] hover:bg-slate-50 rounded-lg transition-all group cursor-pointer">
+        <i class="fa-solid fa-shield-halved text-lg text-slate-400 group-hover:text-[#0f172a]"></i>
+        Guardas
+      </a>
+
+      <a routerLink="/portal/administracao" routerLinkActive="text-[#0f172a] font-bold bg-slate-50"
+        class="w-full flex items-center gap-4 px-4 py-3 text-sm font-medium text-slate-500 hover:text-[#0f172a] hover:bg-slate-50 rounded-lg transition-all group cursor-pointer">
+        <i class="fa-solid fa-gears text-lg text-slate-400 group-hover:text-[#0f172a]"></i>
+        Administração
+      </a>
+
+      <a routerLink="/portal/contato" routerLinkActive="text-[#0f172a] font-bold bg-slate-50"
+        class="w-full flex items-center gap-4 px-4 py-3 text-sm font-medium text-slate-500 hover:text-[#0f172a] hover:bg-slate-50 rounded-lg transition-all group cursor-pointer mt-10">
+        <i class="fa-solid fa-comment-dots text-lg text-slate-400 group-hover:text-[#0f172a]"></i>
+        Contato
+      </a>
+    </nav>
+  </aside>
+
+  <div class="flex-1 flex flex-col overflow-hidden">
+    
+    <header class="h-20 border-b border-gray-100 flex items-center justify-between px-10">
+      <h2 class="text-xl font-bold text-[#0f172a]">Portal Operacional</h2>
+    </header>
+
+    <main class="flex-1 overflow-y-auto bg-[#f8fafc]">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+</div>

@@ -1,0 +1,99 @@
+<div class="min-h-screen bg-[#f4f6f9] p-6 md:p-8 font-sans">
+  <div class="max-w-5xl mx-auto space-y-8">
+    
+    <div>
+      <h1 class="text-2xl font-bold text-[#0a1d37]">Setores Administrativos</h1>
+      <p class="text-sm text-gray-500">Gerenciamento e cadastro de setores do SIG-GCM</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <h2 class="text-lg font-semibold text-[#0a1d37] mb-4">Cadastrar Novo Setor</h2>
+      
+      <form [formGroup]="setorForm" (ngSubmit)="salvarSetor()" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        
+        <div>
+          <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Nome do Setor</label>
+          <input 
+            type="text" 
+            formControlName="nome" 
+            placeholder="Ex: Recursos Humanos"
+            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-[#0a1d37] focus:ring-1 focus:ring-[#0a1d37]"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Sigla</label>
+          <input 
+            type="text" 
+            formControlName="sigla" 
+            placeholder="Ex: RRHH"
+            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-[#0a1d37] focus:ring-1 focus:ring-[#0a1d37]"
+          />
+        </div>
+
+        <div class="relative">
+          <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Responsável</label>
+          <input 
+            type="text" 
+            formControlName="responsavel" 
+            placeholder="Ex: Inspetor Silva"
+            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-[#0a1d37] focus:ring-1 focus:ring-[#0a1d37]"
+          />
+        </div>
+
+        <div class="md:col-span-3 flex justify-end mt-2">
+          <button 
+            type="submit" 
+            [disabled]="setorForm.invalid"
+            class="bg-[#051329] hover:bg-[#0a1d37] disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-sm font-medium py-2.5 px-6 rounded-md transition-colors shadow-sm">
+            Adicionar Setor
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-100">
+        <h2 class="text-lg font-semibold text-[#0a1d37]">Setores Cadastrados</h2>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-gray-50 border-b border-gray-100 text-xs font-bold text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-4">Sigla</th>
+              <th class="px-6 py-4">Nome</th>
+              <th class="px-6 py-4">Responsável</th>
+              <th class="px-6 py-4 text-center">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+            
+            @for (setor of listaSetores(); track setor.id) {
+              <tr class="hover:bg-gray-50/50 transition-colors">
+                <td class="px-6 py-4 font-mono font-bold text-gray-900">{{ setor.sigla }}</td>
+                <td class="px-6 py-4 font-medium">{{ setor.nome }}</td>
+                <td class="px-6 py-4 text-gray-500">{{ setor.responsavel }}</td>
+                <td class="px-6 py-4 text-center">
+                  <button 
+                    (click)="removerSetor(setor.id)"
+                    class="text-red-500 hover:text-red-700 font-medium text-xs py-1 px-3 rounded hover:bg-red-50 transition-colors">
+                    Excluir
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="px-6 py-10 text-center text-sm text-gray-400 font-medium">
+                  Nenhum setor cadastrado até o momento.
+                </td>
+              </tr>
+            }
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
